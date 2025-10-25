@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD Tabel Sederhana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      padding: 30px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .form-container {
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    input {
+      padding: 8px;
+      width: 200px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+    }
+
+    #addBtn { background-color: #4CAF50; }
+    .editBtn { background-color: #2196F3; }
+    .deleteBtn { background-color: #f44336; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Daftar Mahasiswa</h2>
+
+  <div class="form-container">
+    <input type="text" id="nama" placeholder="Nama Mahasiswa">
+    <input type="text" id="nim" placeholder="NIM">
+    <button id="addBtn" onclick="addData()">Tambah</button>
+  </div>
+
+  <table id="dataTable">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Nama</th>
+        <th>NIM</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    let data = [];
+
+    function renderTable() {
+      const tbody = document.querySelector("#dataTable tbody");
+      tbody.innerHTML = "";
+      data.forEach((item, index) => {
+        const row = `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${item.nama}</td>
+            <td>${item.nim}</td>
+            <td>
+              <button class="editBtn" onclick="editData(${index})">Edit</button>
+              <button class="deleteBtn" onclick="deleteData(${index})">Hapus</button>
+            </td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function addData() {
+      const nama = document.getElementById("nama").value.trim();
+      const nim = document.getElementById("nim").value.trim();
+
+      if (nama === "" || nim === "") {
+        alert("Isi semua kolom!");
+        return;
+      }
+
+      data.push({ nama, nim });
+      document.getElementById("nama").value = "";
+      document.getElementById("nim").value = "";
+      renderTable();
+    }
+
+    function editData(index) {
+      const newNama = prompt("Edit Nama:", data[index].nama);
+      const newNim = prompt("Edit NIM:", data[index].nim);
+
+      if (newNama && newNim) {
+        data[index].nama = newNama;
+        data[index].nim = newNim;
+        renderTable();
+      }
+    }
+
+    function deleteData(index) {
+      if (confirm("Yakin ingin menghapus data ini?")) {
+        data.splice(index, 1);
+        renderTable();
+      }
+    }
+
+    renderTable();
+  </script>
+</body>
+</html>
